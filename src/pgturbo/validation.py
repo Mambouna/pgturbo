@@ -1,9 +1,12 @@
 def validate_position_tuple(value):
-    error_msg = ("Positions must be tuples or lists with two integer or float "
-                 "values for the X and Y coordinates, e.g. (10, 25). You "
+    error_msg = ("Positions must be tuples, lists, or sets of two integer or float "
+                 "values for the X and Y coordinates, e.g. (10, 25) or [10, 25]. You "
                  "used: ")
     try:
-        x, y = value
+        if isinstance(value, set):
+            x, y = (*value,)
+        else:
+            x, y = value
     except (TypeError, ValueError):
         raise TypeError(error_msg + str(value))
     if not isinstance(x, (int, float)) or not isinstance(y, (int, float)):

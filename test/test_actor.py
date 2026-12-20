@@ -140,8 +140,26 @@ class ActorTest(unittest.TestCase):
     def test_total_scale_tuple_scaling_down(self):
         """Shrinking with same values as a tuple also works."""
         a = Actor("alien", (100, 100))
-        scale = (0.25, 0.25)
+        scale: tuple[number, number] = (0.25, 0.25)
         exp_size = (a._width * scale[0], a._height * scale[1])
+        a.scale = scale
+        self.assertEqual((a._width, a._height) + a.pos, exp_size + a.pos)
+        self.assertEqual(a.topleft, (91.75, 88.5))
+
+    def test_total_scale_list_scaling_down(self):
+        """Shrinking with same values as a list also works."""
+        a = Actor("alien", pos=[100, 100])
+        scale: list[number, number] = [0.25, 0.25]
+        exp_size = (a._width * scale[0], a._height * scale[1])
+        a.scale = scale
+        self.assertEqual((a._width, a._height) + a.pos, exp_size + a.pos)
+        self.assertEqual(a.topleft, (91.75, 88.5))
+
+    def test_total_scale_set_scaling_down(self):
+        """Shrinking with same values as a set also works."""
+        a = Actor("alien", pos=[100, 100])
+        scale: set[number, number] = set([0.25, 0.25])
+        exp_size = (a._width * 0.25, a._height * 0.25)
         a.scale = scale
         self.assertEqual((a._width, a._height) + a.pos, exp_size + a.pos)
         self.assertEqual(a.topleft, (91.75, 88.5))
