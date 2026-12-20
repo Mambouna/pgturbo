@@ -1,5 +1,5 @@
 def validate_position_tuple(value):
-    error_msg = ("Positions must be tuples, lists, or sets of two integer or float "
+    error_msg = ("Positions must be tuples, or lists of two integer or float "
                  "values for the X and Y coordinates, e.g. (10, 25) or [10, 25]. You "
                  "used: ")
     try:
