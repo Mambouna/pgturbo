@@ -1,5 +1,12 @@
 name: "Run tests"
-on: [pull_request, workflow_call]
+
+on:
+  pull_request:
+    types: [opened, reopened, synchronize]
+    branches:
+      - main
+  workflow_call:
+
 jobs:
   build:
     runs-on: ${{ matrix.os }}
@@ -10,9 +17,9 @@ jobs:
       SDL_AUDIODRIVER: dummy
       SDL_VIDEODRIVER: dummy
     steps:
-    - uses: actions/checkout@v4
+    - uses: actions/checkout@v7
     - name: Set up Python 3.x
-      uses: actions/setup-python@v5
+      uses: actions/setup-python@v7
       with:
         python-version: '3.12'
     - name: Install dependencies
