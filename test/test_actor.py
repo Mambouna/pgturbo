@@ -155,15 +155,6 @@ class ActorTest(unittest.TestCase):
         self.assertEqual((a._width, a._height) + a.pos, exp_size + a.pos)
         self.assertEqual(a.topleft, (91.75, 88.5))
 
-    def test_total_scale_set_scaling_down(self):
-        """Shrinking with same values as a set also works."""
-        a = Actor("alien", pos=[100, 100])
-        scale: set[number, number] = set([0.25, 0.25])
-        exp_size = (a._width * 0.25, a._height * 0.25)
-        a.scale = scale
-        self.assertEqual((a._width, a._height) + a.pos, exp_size + a.pos)
-        self.assertEqual(a.topleft, (91.75, 88.5))
-
     def test_total_scale_number_scaling_up(self):
         a = Actor("alien", (100, 100))
         scale = 2.5
@@ -955,6 +946,14 @@ class ActorTest(unittest.TestCase):
         """We can use the Actors velocity as a tuple."""
         a = Actor("alien")
         a.vel = (15, -5)
+        self.assertEqual(a.vx, 15)
+        self.assertEqual(a.vy, -5)
+        self.assertEqual(a.vel, (15, -5))
+
+    def test_velocity_together_as_list(self):
+        """We can use the Actors velocity as a list."""
+        a = Actor("alien")
+        a.vel = [15, -5]
         self.assertEqual(a.vx, 15)
         self.assertEqual(a.vy, -5)
         self.assertEqual(a.vel, (15, -5))

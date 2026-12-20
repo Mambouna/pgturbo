@@ -142,6 +142,7 @@ Attributes
 
     What size to scale the actor image to. Returns a tuple of two numbers
     for the scale in X and Y directions. Can be set to change the scale.
+    You can also set scale using a list of two numbers
 
     *Note:* You can also set this with a single number which will then be
     applied to both axis scales: ``alien.scale = 2.0`` will result in a new
@@ -222,7 +223,8 @@ Attributes
     Tuple of two numbers representing the velocity of the actor. Each
     number represents how far the actor will move in the X and Y axis per
     call of ``move_by_vel()``. Allows easy management of actors that move
-    in straight lines at constant speed. Can be set.
+    in straight lines at constant speed. Can be set using either a tuple
+    or a list of two numbers.
 
     Default value: ``(0, 0)``
 
