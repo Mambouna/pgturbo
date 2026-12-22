@@ -141,7 +141,7 @@ class ActorTest(unittest.TestCase):
         """Shrinking with same values as a tuple or list also works."""
         self.__validate_scaling_down((100, 100), (0.25, 0.25))
         self.__validate_scaling_down([100, 100], [0.25, 0.25])
-    
+
     def __validate_scaling_down(self, position, scale):
         a = Actor("alien", pos=position)
         exp_size = (a._width * scale[0], a._height * scale[1])
@@ -161,7 +161,7 @@ class ActorTest(unittest.TestCase):
         """Scaling up with same values as a tuple or list also works."""
         self.__validate_scaling_up((100, 100), (2.5, 2.5))
         self.__validate_scaling_up([100, 100], [2.5, 2.5])
-    
+
     def __validate_scaling_up(self, position, scale):
         a = Actor("alien", position)
         exp_size = (a._width * scale[0], a._height * scale[1])
