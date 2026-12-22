@@ -141,8 +141,9 @@ Attributes
 .. attribute:: scale
 
     What size to scale the actor image to. Returns a tuple of two numbers
-    for the scale in X and Y directions. Can be set to change the scale.
-    You can also set scale using a list of two numbers
+    for the scale in X and Y directions. Can be set using either a tuple 
+    or a list of two numbers.
+
 
     *Note:* You can also set this with a single number which will then be
     applied to both axis scales: ``alien.scale = 2.0`` will result in a new

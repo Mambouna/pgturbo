@@ -519,9 +519,8 @@ class Actor:
                 self._scale_y = sy
             except TypeError:
                 raise TypeError("Setting 'scale' for an actor can be done with"
-                                " a single integer or float value or a tuple/list "
-                                "of two numbers, not a " + str(type(value))
-                                + ".")
+                                " a single integer or float value or a tuple/"
+                                f"list of two numbers, not a {type(value)}.")
         self._transform()
         self._update_transform(_set_scale)
 
@@ -809,8 +808,8 @@ class Actor:
             self._vx = value[0]
             self._vy = value[1]
         else:
-            raise TypeError("Velocity must be set to a tuple or list of two numbers,"
-                            " not {}.".format(value))
+            raise TypeError("Velocity must be set to a either a tuple or list"
+                            " of two numbers, not {}.".format(value))
 
     @property
     def data(self):
