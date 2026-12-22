@@ -2,6 +2,7 @@ import unittest
 from unittest.mock import patch
 
 import pygame
+from pygame import Vector2
 
 from pgturbo.actor import calculate_anchor, Actor
 from pgturbo.loaders import set_root
@@ -138,7 +139,10 @@ class ActorTest(unittest.TestCase):
         self.assertEqual(a.topleft, (91.75, 88.5))
 
     def test_total_scale_2d_scaling_down(self):
-        """Shrinking with same values as a tuple or list also works."""
+        """
+        Shrinking with same values as a tuple, list, or Vector2 also works.
+        """
+        self.__validate_scaling_down(Vector2(100, 100), Vector2(0.25, 0.25))
         self.__validate_scaling_down((100, 100), (0.25, 0.25))
         self.__validate_scaling_down([100, 100], [0.25, 0.25])
 
@@ -158,7 +162,10 @@ class ActorTest(unittest.TestCase):
         self.assertEqual(a.topleft, (17.5, -15.0))
 
     def test_total_scale_2d_scaling_up(self):
-        """Scaling up with same values as a tuple or list also works."""
+        """
+        Scaling up with same values as a tuple, list, or Vector2 also works.
+        """
+        self.__validate_scaling_up(Vector2(100, 100), Vector2(2.5, 2.5))
         self.__validate_scaling_up((100, 100), (2.5, 2.5))
         self.__validate_scaling_up([100, 100], [2.5, 2.5])
 
