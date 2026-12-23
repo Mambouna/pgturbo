@@ -1,7 +1,7 @@
 def validate_position_tuple(value):
     error_msg = ("Positions must be tuples or lists with two integer or float "
-                 "values for the X and Y coordinates, e.g. (10, 25). You "
-                 "used: ")
+                 "values for the X and Y coordinates, e.g. (10, 25) or [10, 25]"
+                 ". You used: ")
     try:
         x, y = value
     except (TypeError, ValueError):
