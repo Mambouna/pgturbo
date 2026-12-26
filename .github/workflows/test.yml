@@ -14,18 +14,23 @@ jobs:
   build:
     runs-on: ${{ matrix.os }}
     strategy:
-      fail-fast: false # don't cancel workflow is tests fail on a single os
+      fail-fast: false # don't cancel workflow if tests fail on a single os
       matrix:
-        os: [ubuntu-latest, windows-latest, macos-latest]
+        os: [ubuntu-latest]
+        python_version: ['3.11', '3.12', '3.13', '3.14', '3.15']
+        # GHA runners for Windows and Mac are slower so just test latest Python
+        include:
+          - { os: windows-latest, python_version: '3.15' }
+          - { os: macos-latest, python_version: '3.15' }
     env:
       SDL_AUDIODRIVER: dummy
       SDL_VIDEODRIVER: dummy
     steps:
     - uses: actions/checkout@v7
-    - name: Set up Python 3.x
+    - name: Set up Python ${{ matrix.python_version }}
       uses: actions/setup-python@v7
       with:
-        python-version: '3.12'
+        python-version: ${{ matrix.python_version }}
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
